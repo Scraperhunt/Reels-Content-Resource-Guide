@@ -1,0 +1,89 @@
+
+# Website Launch SEO Checklist: How to Audit a Site Before Deployment
+
+A practical guide for developers, freelancers and agencies building websites in India and serving clients worldwide.
+
+A website can pass every visual review and still launch with a single line of HTML that keeps it out of Google Search:
+
+```html
+<meta name="robots" content="noindex">
+```
+
+That line might be intentional on a preview site. The problem starts when it reaches a public service page that customers are supposed to find. The page looks fine, the navigation works and the enquiry form opens. Nobody notices the mistake during a design review.
+
+This is why I like to put an **SEO checklist in the GitHub repository**. The developer who changes a template can see what to test, and the person approving the launch can see what actually passed.
+
+## What should you check before merging a website update?
+
+Start with the pages that matter to the business: the homepage, a service page, a product page and the contact page. If the site serves more than one market, include at least one regional version of each important template.
+
+The [R2Media SEO Checklist for Freelancers and Agencies](https://www.r2media.in/blogpage?url=seo-checklist-for-freelancers-agencies) offers a way to track work across projects. For a GitHub pull request, I would turn the launch checks into a short task list and attach evidence to each completed item.
+
+- [ ] Every public page has a specific title that matches its content.
+- [ ] The production build has no unintended `noindex` directives.
+- [ ] Important navigation links use real URLs in `href` attributes.
+- [ ] Each regional page shows the correct currency, contact options and support hours.
+- [ ] The enquiry form accepts the phone formats used in the markets we serve.
+- [ ] A test enquiry reaches the intended inbox.
+
+### A quick check for accidental noindex tags
+
+For a static website, run this command from the project root after building the site. Replace `dist` with your actual output folder.
+
+```bash
+grep -riEn --include='*.html' 'noindex' dist/
+```
+
+Review every match. A line in a comment is different from a robots directive in the page head. No matches only means the command found no instances in those HTML files. It cannot tell you whether the live server sends an `X-Robots-Tag` header or whether JavaScript changes the page after it loads.
+
+After deployment, inspect the public URL and its response headers. [Google's guide to noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) explains how both the HTML tag and the HTTP header affect indexing.
+
+## How to use AI to review a pull request without inventing SEO problems
+
+Imagine you are reviewing a pull request for an agency that offers **website design in India** and builds ecommerce stores for overseas clients. The developer has replaced a long navigation menu with a compact mobile menu. The new design looks cleaner, but the change also removes the only direct link to the maintenance page.
+
+A reviewer might notice that the menu is easier to use and miss the disappearing link. An AI assistant can help compare the old and new markup, provided you give it a narrow task and enough context to understand what should remain available.
+
+The [AI Prompt Engineering Blueprint](https://www.r2media.in/blogpage?url=ai-prompt-engineering-blueprint) covers business and development workflows using tools such as ChatGPT and Gemini. For a technical SEO review, adapt that approach by asking for evidence from the code instead of a general list of recommendations.
+
+### A prompt for your next GitHub review
+
+> Compare the old and new HTML below. List any changes to page titles, headings, robots directives, canonical URLs and internal links. For each change, quote the relevant line and explain what a visitor or search crawler might lose. Suggest one manual test. If the code does not establish a problem, say what information is missing. Do not predict ranking changes.
+
+Use a small, sanitised excerpt. Remove customer details, credentials and private configuration before sharing code. If the assistant reports that a link disappeared, open the rendered page and check the footer, mobile menu and related service pages before raising an issue.
+
+A useful review comment might read: “The mobile menu no longer links to maintenance. I checked the footer and service pages and found no alternative route. Can we add the link under Support?”
+
+That comment gives the developer a specific problem to reproduce. It also leaves room for a better solution than simply restoring the old menu.
+
+## How to protect backlinks when you change routes
+
+A developer renames a page from `/web-development.html` to `/services/web-development/`. Every link inside the new site works. The pull request passes. Yet a customer who clicks a link in a two-year-old industry article lands on a missing page.
+
+The developer tested the new routes but missed the paths people already use to reach the site.
+
+A backlink is a link from another website to yours. R2Media's guide to [backlinks and their importance for SEO](https://www.r2media.in/blogpage?url=what-is-backlink-importance-seo-backlinks-package) explains different kinds of incoming links. For a developer preparing a release, the immediate question is which old addresses still have an audience.
+
+Start with the pages that other websites reference. Check the Links report in Google Search Console, your own referral reports and any known partner listings. Add the old addresses to a redirect map in the repository. For each one, include the replacement page and a note explaining why it is a suitable destination.
+
+For example, a guide to **website development in India** may have earned a link from a business association because it explains project costs. If the replacement page contains only a short sales pitch, a redirect may work technically while disappointing the reader. Preserve the cost breakdown or direct visitors to a newer guide that answers the same question.
+
+### Test the old address, not just the new one
+
+For a page that has moved permanently, use an appropriate permanent redirect, such as `301` or `308`, where your host supports it. [Google's site migration guide](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) recommends mapping old URLs to relevant destinations rather than sending unrelated pages to the homepage.
+
+Test the old address in a browser. Confirm that the final page loads, the promised information is still there and the enquiry link works. If a partner regularly sends visitors through the old link, ask them to update it directly.
+
+## What changes when a website serves India and global markets?
+
+An Indian retailer may want an estimate in rupees and a clear explanation of what the quote covers. An overseas client may need billing details, meeting times and a handover plan. If those differences matter to the purchase, make them visible on the relevant page.
+
+For example, a business might publish an India-specific page and a general English page. If you use `hreflang`, check that each version identifies itself and links back to the other version. [Google's documentation on localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions) provides examples of reciprocal annotations.
+
+For teams building **SEO-friendly websites in India**, one of the simplest international tests is to submit an enquiry with a non-Indian number. A form that requires exactly ten digits may reject a valid overseas contact before the sales team ever sees it.
+
+## What belongs in the launch report?
+
+Record the URL you tested, the expected result, what happened and the person responsible for any fix. A screenshot of a successful form submission is helpful. A matching test email in the receiving inbox is better evidence that the enquiry arrived.
+
+The next time you approve a release, open the website through an old link rather than starting from the homepage. Can a visitor still find the information they came for and take the next step? That one test often reveals what a visual review misses.
